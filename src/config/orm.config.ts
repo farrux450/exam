@@ -5,6 +5,7 @@ import { Group } from '../groups/group.entity';
 import { Payment } from '../payments/payment.entity';
 import { Attendance } from '../attendance/attendance.entity';
 import { User } from 'src/users/entities/user.entity';
+import { Teacher } from 'src/teacher/entities/teacher.entity'; 
 
 export const ormConfig: TypeOrmModuleOptions = {
   type: 'postgres',
@@ -13,6 +14,7 @@ export const ormConfig: TypeOrmModuleOptions = {
   username: process.env.DB_USERNAME || 'postgres',
   password: process.env.DB_PASSWORD || '1111',
   database: process.env.DB_NAME || 'imtihon',
-  entities: [User, Student, Group, Payment, Attendance],
+  entities: [User, Student, Group, Payment, Attendance, Teacher], 
   synchronize: true,
 };
+

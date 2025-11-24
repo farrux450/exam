@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Student } from './student.entity';
@@ -14,6 +14,14 @@ export class StudentsService {
   ) {}
 
   async create(createStudentDto: CreateStudentDto): Promise<Student> {
+    // EMAIL UNIQUENESS CHECK
+    const exist = await this.studentRepository.findOne({
+      where: { email: createStudentDto.email },
+    });
+    if (exist) {
+      throw new BadRequestException('This email is already taken');
+    }
+
     const student = this.studentRepository.create(createStudentDto);
     return this.studentRepository.save(student);
   }
@@ -33,6 +41,17 @@ export class StudentsService {
 
   async update(id: number, updateStudentDto: UpdateStudentDto): Promise<Student> {
     const student = await this.findOne(id);
+
+    // EMAIL CHECK DURING UPDATE
+    if (updateStudentDto.email && updateStudentDto.email !== student.email) {
+      const exist = await this.studentRepository.findOne({
+        where: { email: updateStudentDto.email },
+      });
+      if (exist) {
+        throw new BadRequestException('This email is already taken');
+      }
+    }
+
     Object.assign(student, updateStudentDto);
     return this.studentRepository.save(student);
   }
@@ -42,3 +61,4 @@ export class StudentsService {
     await this.studentRepository.remove(student);
   }
 }
+

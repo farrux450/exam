@@ -1,6 +1,6 @@
-import { Group } from 'src/groups/group.entity';
+// src/students/student.entity.ts
 import { Entity, Column, PrimaryGeneratedColumn, ManyToOne } from 'typeorm';
-
+import { Group } from '../groups/group.entity';
 
 @Entity()
 export class Student {
@@ -17,11 +17,15 @@ export class Student {
   email: string;
 
   @Column({ nullable: true })
-  phone?: string;
-
-  @ManyToOne(() => Group, group => group.students, { nullable: true })
-  group: Group;
+  phone: string;
 
   @Column({ default: true })
   isActive: boolean;
+
+  @ManyToOne(() => Group, group => group.students)
+  group: Group;
+
+  @Column({ nullable: true })
+  groupId: number;
 }
+

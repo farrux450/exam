@@ -10,8 +10,10 @@ export class Group {
   name: string;
 
   @Column({ nullable: true })
-  description?: string;
+  description: string;
 
   @OneToMany(() => Student, student => student.group)
   students: Student[];
+    teacher: any;
 }
+
